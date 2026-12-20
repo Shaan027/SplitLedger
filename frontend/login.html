@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Friends &amp; Flatmates Money Splitter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+
+    <main class="layout">
+        <section class="scene-wrap" aria-hidden="true">
+            <div class="stage" id="stage">
+                <div class="world" id="world">
+                    <div class="ground"></div>
+                    <div class="tower" id="tower"></div>
+                    <div class="orbit" id="orbit"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card-wrap" id="cardWrap">
+            <div class="tilt" id="tilt">
+                <div class="flipper" id="flipper">
+
+                    <div class="face front-face">
+                        <div class="brand"><span class="b1">Friends &amp; Flatmates</span> <span class="b2">Money</span> Splitter</div>
+                        <h1>Welcome back</h1>
+                        <form id="loginForm" novalidate autocomplete="on">
+                            <label for="liUser">Username</label>
+                            <input id="liUser" name="username" type="text" autocomplete="username" required>
+                            <label for="liPass">Password</label>
+                            <div class="pw">
+                                <input id="liPass" name="password" type="password" autocomplete="current-password" required>
+                                <button type="button" class="eye" data-target="liPass">Show</button>
+                            </div>
+                            <div class="msg" id="liMsg" role="alert"></div>
+                            <button type="submit" class="go" id="liBtn">Sign in</button>
+                        </form>
+                        <p class="switch">New here? <button type="button" class="link" id="toSignup">Create account</button></p>
+                    </div>
+
+                    <div class="face back-face">
+                        <div class="brand"><span class="b1">Friends &amp; Flatmates</span> <span class="b2">Money</span> Splitter</div>
+                        <h1>Create account</h1>
+                        <form id="signupForm" novalidate autocomplete="on">
+                            <label for="suUser">Username</label>
+                            <input id="suUser" name="username" type="text" autocomplete="username" required>
+                            <label for="suPass">Password</label>
+                            <div class="pw">
+                                <input id="suPass" name="password" type="password" autocomplete="new-password" required>
+                                <button type="button" class="eye" data-target="suPass">Show</button>
+                            </div>
+                            <label for="suPass2">Confirm password</label>
+                            <input id="suPass2" name="confirm" type="password" autocomplete="new-password" required>
+                            <div class="msg" id="suMsg" role="alert"></div>
+                            <button type="submit" class="go" id="suBtn">Create account</button>
+                        </form>
+                        <p class="switch">Have an account? <button type="button" class="link" id="toLogin">Sign in</button></p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

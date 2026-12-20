@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SplitLedger — 3D Flat Block & Money Splitter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+    <div class="bg-collage" aria-hidden="true">
+        <div class="bg-photo-tile" style="background-image: url('https://images.pexels.com/photos/8380083/pexels-photo-8380083.jpeg?cs=srgb&dl=pexels-kampus-8380083.jpg&fm=jpg');"></div>
+        <div class="bg-photo-tile" style="background-image: url('https://media.istockphoto.com/id/1320137259/photo/three-best-friends-enjoying-traveling-at-vacation-in-the-car.jpg?s=612x612&w=0&k=20&c=IlLp43PybVon6EK5GlB_j6FDfz95JE1tauqHLQ-Da5A=');"></div>
+    </div>
+    <div class="bg-overlay" aria-hidden="true"></div>
+
+    <div class="wrap">
+        <header class="header-bar">
+            <div class="title">
+                <span class="f-txt">Friends &amp; Flatmates</span> <span class="m-txt">Money</span> Splitter
+            </div>
+            <div class="top-controls">
+                <select id="currencySelect" class="currency-box" aria-label="Currency">
+                    <option value="₹" selected>INR (₹)</option>
+                    <option value="$">USD ($)</option>
+                    <option value="€">EUR (€)</option>
+                    <option value="£">GBP (£)</option>
+                </select>
+                <button type="button" class="btn btn-neutral" id="resetBtn">Reset</button>
+                <button type="button" class="btn btn-blue" id="logoutBtn">Logout</button>
+            </div>
+        </header>
+
+        <section class="hub">
+            <button type="button" class="hub-tile hub-flat" id="openFlat"><i>🏠</i><b>Flatmates</b><span>Tap to build your flat &mdash; log who bought what, the date &amp; split it</span></button>
+            <button type="button" class="hub-tile hub-grp" id="openGrp"><i>👥</i><b>Friends Group</b><span>Trips, dinners &amp; outings &mdash; split with friends</span></button>
+        </section>
+
+        <!-- 3D FLAT BLOCK APPEARS WHEN FLAT IS SELECTED -->
+        <section class="flat3d-stage" id="flat3dStage" aria-label="3D Flat Block">
+            <div class="flat3d-grid">
+                <div class="scene-3d">
+                    <div class="flat-block-3d" id="flatBlock3d" title="Click to tilt 3D Flat Block">
+                        <div class="face-3d face-top">
+                            <div class="rooftop-pad">FLAT 3D</div>
+                        </div>
+                        <div class="face-3d face-front">
+                            <div class="win-3d"></div>
+                            <div class="win-3d mint"></div>
+                            <div class="win-3d"></div>
+                            <div class="win-3d mint"></div>
+                            <div class="win-3d"></div>
+                            <div class="win-3d mint"></div>
+                        </div>
+                        <div class="face-3d face-right">
+                            <div class="win-3d"></div>
+                            <div class="win-3d mint"></div>
+                            <div class="win-3d mint"></div>
+                            <div class="win-3d"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flat3d-info">
+                    <h3>3D Flatmate Block Active</h3>
+                    <p>Daily flat expenses like milk, groceries, electricity, and Wi-Fi are tracked here and split fairly among flatmates.</p>
+                    <div class="flat3d-stats">
+                        <div class="f3d-box">
+                            <div class="f3d-lbl">Flat Daily Spend</div>
+                            <div class="f3d-val" id="flat3dTotal">₹0.00</div>
+                        </div>
+                        <div class="f3d-box">
+                            <div class="f3d-lbl">Per Flatmate Share</div>
+                            <div class="f3d-val" id="flat3dShare">₹0.00</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-blue" id="tilt3dBtn">Rotate 3D Block</button>
+                        <button type="button" class="btn btn-neutral" id="hide3dBtn">Hide 3D View</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="squad-banner">
+            <div class="squad-top">
+                <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+                    <span class="section-pill pill-friends">Friends Group</span>
+                    <span class="meta" style="margin:0;" id="squadMeta">4 active members</span>
+                </div>
+                <form class="add-friend-inline" id="friendForm">
+                    <input type="text" id="friendInput" placeholder="Add friend..." autocomplete="off">
+                    <button type="submit" class="btn btn-blue">+ Add</button>
+                </form>
+            </div>
+            <div class="squad-cards" id="squadCards"></div>
+        </section>
+
+        <main class="main-split">
+            <div>
+                <div class="card">
+                    <div class="card-heading">Add Friend Group Expense</div>
+                    <form id="expenseForm">
+                        <div class="form-group">
+                            <label for="expenseTitle">Expense Item (e.g., Milk, Vegetables, Wi-Fi, Dinner)</label>
+                            <input type="text" id="expenseTitle" placeholder="e.g., Daily Milk & Bread, Sabzi, Dinner" required>
+                        </div>
+
+                        <div class="two-col">
+                            <div class="form-group">
+                                <label for="expenseType">Expense Type</label>
+                                <select id="expenseType">
+                                    <option value="group" selected>Friend Group</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="expenseDate">Date</label>
+                                <input type="date" id="expenseDate" required>
+                            </div>
+                        </div>
+
+                        <div class="two-col">
+                            <div class="form-group">
+                                <label for="expenseAmount">Amount</label>
+                                <input type="number" id="expenseAmount" step="0.01" min="0.01" placeholder="0.00" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="paidBySelect">Paid By</label>
+                                <select id="paidBySelect" required></select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Split Between Friends</label>
+                            <div class="split-pills" id="splitPills"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-blue" style="width:100%;">+ Record Expense</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-heading">
+                        <span>Expenses Log</span>
+                        <div class="filter-tabs" id="filterTabs">
+                            <button type="button" class="filter-btn active" data-filter="all">All</button>
+                            
+                            <button type="button" class="filter-btn" data-filter="group">Group</button>
+                        </div>
+                    </div>
+                    <div class="list-stack" id="expenseList"></div>
+                </div>
+            </div>
+
+            <div>
+                <div class="money-hero">
+                    <div class="money-hero-top">
+                        <span class="section-pill pill-money">Money Vault</span>
+                        <button type="button" class="btn btn-neutral" id="copyBtn" style="padding:0.35rem 0.72rem;font-size:0.78rem;">
+                            Copy Settlement
+                        </button>
+                    </div>
+                    <div class="money-metrics">
+                        <div class="money-stat">
+                            <div class="money-stat-lbl">Total Money Pool</div>
+                            <div class="money-stat-val" id="totalMoneyVal">₹0.00</div>
+                        </div>
+                        <div class="money-stat">
+                            <div class="money-stat-lbl">Flatmate Daily Total</div>
+                            <div class="money-stat-val" id="flatDailyVal">₹0.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-heading">
+                        <span>Settlement Transfers</span>
+                        <span class="meta" style="margin:0;" id="payoutCountLabel">0 transfers</span>
+                    </div>
+                    <div class="list-stack" id="settlementList"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div style="display:flex;align-items:center;gap:0.45rem;">
+                <span>Crafted by</span>
+                <span class="creator-signature">Shantanu Gawai</span>
+            </div>
+            <div>SplitLedger &bull; Friends &amp; Flatmates Money Splitter</div>
+        </footer>
+    </div>
+
+    <div class="fa" id="fa" aria-label="Flatmates">
+        <div class="fa-in">
+            <div class="fa-bar">
+                <button type="button" class="btn btn-neutral" id="faBack">&larr; Back</button>
+                <b>🏠 Flatmates</b>
+                <button type="button" class="btn btn-neutral" id="faReplay">&#8635; Replay</button>
+            </div>
+            <div class="fa-stage" id="faStage" title="Tap to skip animation">
+                <svg id="faSvg" viewBox="-130 -185 260 295" aria-hidden="true"></svg>
+                <div class="fa-cap">Building your flat&hellip;</div>
+                <div class="fa-info">
+                    <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:.2rem">Your flat is ready 🏠</h3>
+                    <p style="color:#cbd5e1;font-size:.86rem;margin-bottom:.8rem">Add what everyone bought &amp; split it fairly.</p>
+                    <div class="flat3d-stats">
+                        <div class="f3d-box"><div class="f3d-lbl">Total spent</div><div class="f3d-val" id="faTotal">0</div></div>
+                        <div class="f3d-box"><div class="f3d-lbl">Per flatmate</div><div class="f3d-val" id="faShare">0</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="fa-body">
+                <div>
+                    <div class="card">
+                        <div class="card-heading">Add Item / Expense</div>
+                        <form id="faForm">
+                            <div class="form-group"><label for="faItem">What was bought?</label><input type="text" id="faItem" placeholder="e.g., Milk, Sabzi, Wi-Fi bill" required></div>
+                            <div class="two-col">
+                                <div class="form-group"><label for="faAmt">Amount</label><input type="number" id="faAmt" step="0.01" min="0.01" placeholder="0.00" required></div>
+                                <div class="form-group"><label for="faDate">Date</label><input type="date" id="faDate" required></div>
+                            </div>
+                            <div class="form-group"><label for="faPaid">Bought by</label><select id="faPaid" required></select></div>
+                            <div class="form-group"><label>Split between</label><div class="split-pills" id="faSplit"></div><div class="meta" id="faPrev"></div></div>
+                            <button type="submit" class="btn btn-blue" style="width:100%">+ Add &amp; Split</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <div class="card-heading">Flatmates</div>
+                        <form class="add-friend-inline" id="faMateForm" style="max-width:none;margin-bottom:.9rem">
+                            <input type="text" id="faMateIn" placeholder="Add flatmate..." autocomplete="off">
+                            <button type="submit" class="btn btn-blue">+ Add</button>
+                        </form>
+                        <div class="squad-cards" id="faMates"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="card">
+                        <div class="card-heading">Who pays whom</div>
+                        <div class="list-stack" id="faSettle"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-heading">Items Log</div>
+                        <div class="list-stack" id="faLog"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Copied!</div>
+
+    <script src="js/api.js"></script>
+    <script src="js/boot.js"></script>
+</body>
+</html>
